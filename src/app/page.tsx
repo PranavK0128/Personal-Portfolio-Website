@@ -3,7 +3,7 @@ import { ContactIcon } from "@/components/contact/contact-icon";
 import { ExperienceEducation } from "@/components/home/experience-education";
 import { SelectedProjects } from "@/components/home/selected-projects";
 import { Tools } from "@/components/home/tools";
-import { contact, resumeLink, socialLinks } from "@/data/contact";
+import { contact, socialLinks } from "@/data/contact";
 import "./home.css";
 
 function DownArrow({ size = 24 }: { size?: number }) {
@@ -58,33 +58,22 @@ export default function Home() {
                 </Link>
               </div>
               <div className="home-socials">
-                {socialLinks
-                  .filter((item) => item.icon !== "resume")
-                  .map((item) => (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <ContactIcon name={item.icon} size={22} />
-                      {item.label}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ))}
+                {socialLinks.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ContactIcon name={item.icon} size={22} />
+                    {item.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ))}
                 <Link href="/contact">
                   <ContactIcon name="email" size={22} />
                   Contact
                 </Link>
-                <a
-                  href={resumeLink.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <ContactIcon name="resume" size={22} />
-                  Resume
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
               </div>
               <a
                 className="home-scroll-cue"
