@@ -95,7 +95,7 @@ export const stackhudCase: CaseStudy = {
       ],
       visual: "stack-comparison",
       caption:
-        "Screenshots of StackHUD’s implemented comparison interface, populated with public player statistics. Switch views to see player selection and the resulting side-by-side comparison.",
+        "Screenshots of StackHUD’s implemented comparison interface, showing all-time statistics for sb, tiger, and Jh. Switch views to see player selection and the resulting side-by-side comparison.",
     },
     {
       id: "leaderboards",

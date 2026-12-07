@@ -88,7 +88,7 @@ export function ProjectGrid({
                 <div className="project-browser-content">
                   {project.id === "stackhud" ? (
                     <Image
-                      src="/images/projects/stackhud-dashboard-4k.png"
+                      src="/images/projects/stackhud-dashboard-4k.png?v=20261207"
                       alt="Stack Society HUD dashboard showing session totals, player statistics, and analytics"
                       fill
                       unoptimized

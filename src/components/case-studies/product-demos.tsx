@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-const replayUrl = "/demos/stackhud/replay.html?v=7";
+const replayUrl = "/demos/stackhud/replay.html?v=8";
 
 function measureReplay(frame: HTMLIFrameElement | null) {
   if (!frame) return;
@@ -28,7 +28,7 @@ export function StackComparison() {
     },
   ];
   const view = views[selected];
-  const src = `/images/case-studies/${view.image}.webp`;
+  const src = `/images/case-studies/${view.image}.webp?v=20261207`;
   return (
     <div>
       <fieldset
@@ -56,8 +56,8 @@ export function StackComparison() {
         <Image
           src={src}
           alt={view.alt}
-          width={selected === 0 ? 2092 : 2752}
-          height={selected === 0 ? 2104 : 934}
+          width={selected === 0 ? 4184 : 5600}
+          height={selected === 0 ? 4212 : 2480}
           unoptimized
         />
         <span className="case-image-hint">View full size ↗</span>
@@ -125,8 +125,8 @@ export function StackReplay() {
         }}
       />
       <p className="case-diagram-note">
-        Drag the timeline and select an action. Arrows step through the hand;
-        double arrows jump to the start or showdown.
+        Select a row in the action list or use the arrows to step through the
+        hand. The double arrows jump to the first or final action.
       </p>
     </div>
   );

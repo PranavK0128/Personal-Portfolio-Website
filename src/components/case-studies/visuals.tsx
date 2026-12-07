@@ -21,32 +21,35 @@ import {
   PokerLedgerResults,
 } from "./research-charts";
 
-const asset = (name: string) => `/images/case-studies/${name}.webp`;
-
 function Screenshot({
   name,
   alt,
   paper = false,
   eager = false,
+  width = 1800,
+  height = 1012,
 }: {
   name: string;
   alt: string;
   paper?: boolean;
   eager?: boolean;
+  width?: number;
+  height?: number;
 }) {
+  const src = `/images/case-studies/${name}.webp${paper ? "" : "?v=20261207"}`;
   return (
     <a
       className={`case-screenshot ${paper ? "case-paper-figure" : ""}`}
-      href={asset(name)}
+      href={src}
       target="_blank"
       rel="noreferrer"
       aria-label={`${alt}. Open full-size image in a new tab`}
     >
       <Image
-        src={asset(name)}
+        src={src}
         alt={alt}
-        width={1800}
-        height={1012}
+        width={width}
+        height={height}
         unoptimized
         loading={eager ? "eager" : "lazy"}
         sizes="(max-width: 767px) 90vw, 1044px"
@@ -112,7 +115,7 @@ function PlayerViews() {
     [
       "Statistics",
       "sean-stats",
-      "Detailed poker statistics with the opportunities behind each rate.",
+      "All 25 flop statistics, including continuation bets, check-raises, and aggression frequency.",
     ],
     [
       "Play style",
@@ -147,7 +150,13 @@ function PlayerViews() {
       </fieldset>
       <Screenshot
         name={views[selected][1]}
-        alt={`StackHUD player profile: ${views[selected][0]}`}
+        alt={
+          selected === 2
+            ? "Sean’s Flop section showing all 25 statistics and their sample counts"
+            : `StackHUD player profile: ${views[selected][0]}`
+        }
+        width={selected === 2 ? 4608 : 6144}
+        height={selected === 2 ? 2742 : 3456}
       />
       <p className="case-diagram-note" aria-live="polite">
         {views[selected][2]}
@@ -480,6 +489,8 @@ export function CaseVisual({ name }: { name: string }) {
       return (
         <Screenshot
           name="ledger-preview"
+          width={6144}
+          height={4268}
           alt="StackHUD ledger review showing financial totals, player results, buy-ins, and cash-outs"
         />
       );
@@ -510,6 +521,8 @@ export function CaseVisual({ name }: { name: string }) {
       return (
         <Screenshot
           name="hand-replayer-fullscreen"
+          width={5768}
+          height={2984}
           alt="StackHUD action-history table with street, player, action, wager, pot, and stack information"
         />
       );
